@@ -9,7 +9,11 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@prisma/client": "^5.10.2",
+    "daisyui": "^5.5.5",
+    "dotenv": "^17.2.3",
     "next": "16.0.3",
+    "prisma": "^5.10.2",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },

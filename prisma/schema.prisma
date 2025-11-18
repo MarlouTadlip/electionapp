@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Positions {
+  posID          Int          @id @default(autoincrement())
+  posName        String
+  numOfPositions Int
+  posStat        String
+  candidates     Candidates[]
+  votes          Votes[]
+}
+
+model Votes {
+  voteID     Int        @id @default(autoincrement())
+  posID      Int
+  voterID    Int
+  candID     Int
+  positions  Positions  @relation(fields: [posID], references: [posID])
+  voters     Voters     @relation(fields: [voterID], references: [voterID])
+  candidates Candidates @relation(fields: [candID], references: [candID])
+}
+
+model Voters {
+  voterID    Int     @id
+  voterPass  String
+  voterFName String
+  voterMName String
+  voterLName String
+  voterStat  String
+  voted      String
+  votes      Votes[]
+}
+
+model Candidates {
+  candID    Int       @id @default(autoincrement())
+  candFName String
+  candMName String
+  candLName String
+  posID     Int
+  candStat  String
+  positions Positions @relation(fields: [posID], references: [posID])
+  votes     Votes[]
+}
